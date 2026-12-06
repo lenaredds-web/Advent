@@ -1,0 +1,172 @@
+
+/* ОСНОВНОЙ ФОН */
+.app-root {
+    -fx-background-color: #F5F1E8;
+    -fx-font-family: "Segoe UI";
+}
+
+/* ВЕРХНЯЯ ЧАСТЬ */
+.header {
+    -fx-background-color: #F5F1E8;
+}
+
+.title-label {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #596B55;
+}
+
+.subtitle-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: #9A927F;
+}
+
+/* ПЕРЕКЛЮЧАТЕЛЬ ТЕСТОВОГО РЕЖИМА */
+.mode-checkbox {
+    -fx-font-size: 13px;
+    -fx-text-fill: #596B55;
+}
+
+/* КНОПКА СБРОСА */
+.reset-button {
+    -fx-background-color: #D9DFD1;
+    -fx-text-fill: #596B55;
+    -fx-background-radius: 12px;
+    -fx-padding: 9px 16px;
+    -fx-cursor: hand;
+}
+
+.reset-button:hover {
+    -fx-background-color: #C5D1BD;
+}
+
+/* СЕТКА КАЛЕНДАРЯ */
+.calendar-grid {
+    -fx-background-color: transparent;
+}
+
+
+/* ОБЩИЙ ВИД */
+.day-button {
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+    -fx-padding: 5px;
+}
+
+/* ПРОШЕДШИЕ ДНИ — ДОСТУПНЫ */
+.day-button-past {
+    -fx-background-color: #E7E9DF;
+    -fx-border-color: #D5DCCF;
+}
+
+/* СЕГОДНЯШНИЙ ДЕНЬ — ЧУТЬ ТЕМНЕЕ */
+.day-button-today {
+    -fx-background-color: #B8C9AE;
+    -fx-border-color: #899B83;
+    -fx-border-width: 2px;
+}
+
+/* ОТКРЫТЫЕ ДНИ В ТЕСТОВОМ РЕЖИМЕ */
+.day-button-opened {
+    -fx-background-color: #B8C9AE;
+    -fx-border-color: #74876E;
+    -fx-border-width: 2px;
+}
+
+/* СЛЕДУЮЩИЙ ДОСТУПНЫЙ ДЕНЬ */
+.day-button-available {
+    -fx-background-color: #899B83;
+    -fx-border-color: #74876E;
+}
+
+.day-button-available:hover {
+    -fx-background-color: #74876E;
+}
+
+/* БУДУЩИЕ И ЗАБЛОКИРОВАННЫЕ ДНИ */
+.day-button-locked {
+    -fx-background-color: #EEEAE1;
+    -fx-border-color: #E2DCCF;
+}
+
+/* НОМЕРА */
+.day-number {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #596B55;
+}
+
+.day-button-available .day-number {
+    -fx-text-fill: white;
+}
+
+.day-button-locked .day-number {
+    -fx-text-fill: #AAA395;
+}
+
+/* ПОДПИСИ */
+.day-month {
+    -fx-font-size: 11px;
+    -fx-text-fill: #89917F;
+}
+
+.day-button-available .day-month {
+    -fx-text-fill: white;
+}
+
+.day-button-locked .day-month {
+    -fx-text-fill: #AAA395;
+}
+
+
+/* Экран задания */
+.task-screen {
+    -fx-background-color: #F5F1E8;
+}
+
+.task-title {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #596B55;
+}
+
+.task-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #89917F;
+}
+
+.task-text {
+    -fx-font-size: 19px;
+    -fx-text-fill: #596B55;
+    -fx-background-color: #E7E9DF;
+    -fx-background-radius: 18px;
+    -fx-padding: 25px;
+    -fx-line-spacing: 5px;
+}
+
+.task-countdown {
+    -fx-font-size: 14px;
+    -fx-text-fill: #9A927F;
+}
+
+.task-back-button {
+    -fx-background-color: #899B83;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-background-radius: 12px;
+    -fx-padding: 12px 22px;
+    -fx-cursor: hand;
+}
+
+.task-back-button:hover {
+    -fx-background-color: #74876E;
+}
+/* Зимний декор */
+.task-decoration {
+    -fx-font-size^50px;
+    -fx-text-fill: #899B83;
+    -fx-padding: 0 0 15px 0;
+}
+

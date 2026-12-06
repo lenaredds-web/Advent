@@ -1,16 +1,76 @@
-<?xml version="1.0" encoding="UTF-8"?>
+
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="org.advent.advent.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane fx:id="rootPane"
+        prefHeight="600.0"
+            prefWidth="700.0"
+            styleClass="app-root"
+            stylesheets="@style.css"
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.advent.advent.HelloController">
+
+    <top>
+        <VBox alignment="CENTER" spacing="10" styleClass="header">
+            <padding>
+                <Insets top="30" bottom="15" left="20" right="20"/>
+            </padding>
+
+            <Label text="Адвент-календарь"
+                   styleClass="title-label"/>
+
+            <Label text="31 день маленьких радостей"
+                   styleClass="subtitle-label"/>
+
+            <HBox alignment="CENTER" spacing="15">
+                <CheckBox fx:id="devModeCheckBox"
+                          text="Тестовый режим"
+                          onAction="#toggleDevMode"
+                          styleClass="mode-checkbox"/>
+
+                <Button fx:id="resetBtn"
+                        text="Начать заново"
+                        onAction="#handleReset"
+                        visible="false"
+                        managed="false"
+                        styleClass="reset-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <GridPane fx:id="calendarGrid"
+                  alignment="CENTER"
+                  hgap="10"
+                  vgap="10"
+                  styleClass="calendar-grid">
+            <padding>
+                <Insets top="15" bottom="20" left="15" right="15"/>
+            </padding>
+        </GridPane>
+    </center>
+
+    <bottom>
+        <Label fx:id="statusLabel"
+               text="Пусть каждый день приносит маленькое чудо!"
+               alignment="CENTER"
+               maxWidth="Infinity"
+               styleClass="status-label"
+               BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="15" bottom="20" left="15" right="15"/>
+            </padding>
+        </Label>
+    </bottom>
+
+</BorderPane>
+
