@@ -8,6 +8,11 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,10 +20,12 @@ class DatabaseManagerTest {
 
     @TempDir
     Path tempDir;
+    private String testUrl;
+
 
     @BeforeEach
     void setUp() {
-        String testUrl = "jdbc:sqlite:" +
+        testUrl = "jdbc:sqlite:" +
                 tempDir.resolve("advent-test.db").toAbsolutePath();
 
         DatabaseManager.setDatabaseUrlForTests(testUrl);
@@ -73,5 +80,40 @@ class DatabaseManagerTest {
         assertFalse(giftText.isBlank());
         assertNotEquals("Задание не найдено!", giftText);
     }
+
+    @Test
+    void calendarContains31DaysWithUniqueGifts() throws Exception {
+        try (Connection connection = DriverManager.getConnection(testUrl);
+             Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(
+                     "SELECT COUNT(*), COUNT(DISTINCT gift_id) FROM Calendar")) {
+
+            assertTrue(resultSet.next());
+
+            assertEquals(31, resultSet.getInt(1));
+            assertEquals(31, resultSet.getInt(2));
+        }
+    }
+
+    @Test
+    void calendarStillContains31UniqueGiftsAfterReset() throws Exception {
+        DatabaseManager.openDayInTestMode(1);
+        DatabaseManager.resetTestProgressAndShuffle();
+
+        assertTrue(DatabaseManager.getTestOpenedDays().isEmpty());
+
+        try (Connection connection = DriverManager.getConnection(testUrl);
+             Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(
+                     "SELECT COUNT(*), COUNT(DISTINCT gift_id) FROM Calendar")) {
+
+            assertTrue(resultSet.next());
+
+            assertEquals(31, resultSet.getInt(1));
+            assertEquals(31, resultSet.getInt(2));
+        }
+    }
+
+
 }
 
